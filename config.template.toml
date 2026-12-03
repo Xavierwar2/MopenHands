@@ -203,6 +203,16 @@ model = "openai/gpt-5.4"
 base_url = ""
 
 
+[llm.gpt61sol]
+api_key = ""
+model = "gpt-6.1-sol"
+base_url = ""
+custom_llm_provider = "openai"
+# USD per token: $2/M input, $10/M output.
+input_cost_per_token = 0.000002
+output_cost_per_token = 0.000010
+
+
 #################################### Agent ###################################
 # Configuration for agents (group name starts with 'agent')
 # Use 'agent' for the default agent config

@@ -1,24 +1,25 @@
 #!/bin/bash
+set -eo pipefail
 
 
 BASE_SCRIPT="./evaluation/benchmarks/swe_bench/scripts/run_infer.sh"
 
-MODELS=("gpt54")
+MODELS=("gpt61sol")
 GIT_VERSION="HEAD"
 AGENT_NAME="CodeActAgent"
-EVAL_LIMIT="500"
+EVAL_LIMIT="48"
 MAX_ITER="50"
 NUM_WORKERS="1"
 LANGUAGE="typescript"
-DATASET="./evaluation/benchmarks/swe_bench/data/mui_converted.jsonl"
-OUTPUT_DIR="./evaluation/evaluation_outputs/mui"
+DATASET="./evaluation/benchmarks/swe_bench/data/axios_converted.jsonl"
+OUTPUT_DIR="./evaluation/outputs/openhands_axios_gpt-6.1-sol"
 SKIP_EXISTING_OUTPUT=true
 SKIP_LOCAL_RUNTIME_BROWSER_CHECK=true
 CONFIG_FILE="config.toml"
-TEST_CASES_FILE="./evaluation/benchmarks/swe_bench/data/test_cases/mui.jsonl"
+TEST_CASES_FILE="/root/PACE/data/selections/test_cases_axios.jsonl"
 CLEANUP_RUNTIME_IMAGE=true
 RUNTIME="local"
-LOCAL_REPO_BASE_DIR="./evaluation/benchmarks/swe_bench/data/mui/material-ui"
+LOCAL_REPO_BASE_DIR="${LOCAL_REPO_BASE_DIR:-/root/MA2R/repo/axios/axios}"
 
 usage() {
     echo "Usage: $0 [-o|--output <output_dir>] [--config-file <config_file>] [--test-cases-file <jsonl_file>] [--runtime <docker|local>] [--local-repo-base-dir <dir>] [--skip-existing-output|--no-skip-existing-output] [--cleanup-runtime-image|--no-cleanup-runtime-image]"

@@ -46,12 +46,12 @@ def main() -> None:
     )
     parser.add_argument(
         '--input',
-        default='/root/multi-swe-bench/data/ts/darkreader__darkreader_dataset.jsonl',
+        default='/root/multi-swe-bench/data/js/sveltejs__svelte_dataset.jsonl',
         help='Path to the source JSONL dataset.',
     )
     parser.add_argument(
         '--output',
-        default='/root/Ref/MopenHands/evaluation/benchmarks/swe_bench/data/darkreader_converted.jsonl',
+        default='/root/Ref/MopenHands/evaluation/benchmarks/swe_bench/data/svelte_converted.jsonl',
         help='Path to write the converted JSONL dataset.',
     )
     parser.add_argument(

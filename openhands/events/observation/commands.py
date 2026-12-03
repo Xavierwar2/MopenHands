@@ -54,7 +54,11 @@ class CmdOutputMetadata(BaseModel):
     @classmethod
     def matches_ps1_metadata(cls, string: str) -> list[re.Match[str]]:
         matches = []
+        prompt_template = cls.to_ps1_prompt().strip()
         for match in CMD_OUTPUT_METADATA_PS1_REGEX.finditer(string):
+            # tmux can echo the PS1 setup command before Bash expands its values.
+            if match.group(0) == prompt_template:
+                continue
             try:
                 json.loads(match.group(1).strip())  # Try to parse as JSON
                 matches.append(match)
